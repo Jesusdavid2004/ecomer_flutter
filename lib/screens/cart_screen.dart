@@ -29,34 +29,72 @@ class _CartScreenState extends State<CartScreen> {
           : Column(
               children: [
                 Expanded(
-                  child: ListView.builder(
+                  child: ListView.separated(
+                    padding: const EdgeInsets.all(16),
                     itemCount: widget.cart.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
                     itemBuilder: (context, i) {
                       final p = widget.cart[i];
-                      return ListTile(
-                        leading: Image.asset(p.imageAsset, width: 48, fit: BoxFit.cover),
-                        title: Text(p.name),
-                        subtitle: Text('COP ${p.priceCop}'),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.delete),
-                          onPressed: () => widget.onRemoveAt(i),
+                      return Card(
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.all(12),
+                          leading: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.asset(
+                              p.imageAsset,
+                              width: 64,
+                              height: 64,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, _, __) => const SizedBox(
+                                width: 64,
+                                height: 64,
+                                child: Center(child: Text('No img')),
+                              ),
+                            ),
+                          ),
+                          title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                          subtitle: Text('${p.category} • COP ${p.priceCop}'),
+                          trailing: IconButton(
+                            icon: const Icon(Icons.delete),
+                            onPressed: () => widget.onRemoveAt(i),
+                          ),
                         ),
                       );
                     },
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text('Total: COP $totalCop', style: Theme.of(context).textTheme.titleLarge),
-                      const SizedBox(height: 12),
-                      ElevatedButton(
-                        onPressed: widget.onPay,
-                        child: const Text('Pay now'),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              Text('Total', style: Theme.of(context).textTheme.titleMedium),
+                              const Spacer(),
+                              Text(
+                                'COP $totalCop',
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          ElevatedButton(
+                            onPressed: widget.onPay,
+                            child: const Text('Pay now'),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Demo checkout (no real payments).',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ],
